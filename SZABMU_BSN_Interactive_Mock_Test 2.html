@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SZABMU BSN Interactive Mock Test</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f6f8;margin:0;color:#17202a}
+.wrap{max-width:760px;margin:auto;padding:18px}
+header{background:white;border-radius:16px;padding:18px;margin-bottom:14px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0001}
+h1{font-size:22px;margin:0 0 6px} .sub{color:#667085;font-size:14px}
+.progress{height:8px;background:#e5e7eb;border-radius:8px;overflow:hidden;margin-top:12px}
+.bar{height:100%;width:0;background:#2563eb;transition:.2s}
+.card{background:white;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 2px 8px #0000000d}
+.num{font-weight:700;color:#2563eb;font-size:14px;margin-bottom:8px}
+.q{font-size:17px;font-weight:650;line-height:1.4;margin-bottom:14px}
+.option{display:block;border:1px solid #d9dee7;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;transition:.15s}
+.option input{margin-right:9px} .option.selected{border-color:#2563eb;background:#eff6ff}
+button{border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer}
+#submit{background:#2563eb;color:white;width:100%;margin:18px 0 30px}
+#reset{background:#e5e7eb;color:#111}
+#result{display:none;background:white;border-radius:16px;padding:20px;margin:15px 0;font-size:18px}
+.small{font-size:14px;color:#667085}
+.wrong{margin-top:8px;font-size:14px;color:#b42318}
+.correct{color:#067647}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🎓 SZABMU BSN Interactive Mock Test</h1>
+<div class="sub">100 MCQs • Tap an option to save your answer • Answers are revealed after Submit</div>
+<div id="count" class="sub" style="margin-top:8px">Answered: 0 / 100</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+</header>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="submitQuiz()">Submit Test</button>
+<button id="reset" onclick="resetQuiz()">Reset / Retake</button>
+</div>
+<script>
+const questions = [{"q": "Which organelle is primarily responsible for modifying, sorting, and packaging proteins?", "options": ["Ribosome", "Golgi apparatus", "Mitochondrion", "Lysosome"], "answer": 1}, {"q": "Which cell structure controls movement of substances into and out of the cell?", "options": ["Nucleus", "Cell membrane", "Ribosome", "Nucleolus"], "answer": 1}, {"q": "The movement of water across a selectively permeable membrane is called:", "options": ["Diffusion", "Osmosis", "Active transport", "Filtration"], "answer": 1}, {"q": "Which process requires cellular energy in the form of ATP?", "options": ["Simple diffusion", "Osmosis", "Active transport", "Passive diffusion"], "answer": 2}, {"q": "Which organelle contains digestive enzymes that can break down cellular waste?", "options": ["Lysosome", "Ribosome", "Centriole", "Nucleolus"], "answer": 0}, {"q": "Which type of cell division produces two genetically identical daughter cells?", "options": ["Meiosis", "Mitosis", "Fertilization", "Crossing over"], "answer": 1}, {"q": "The main function of mitochondria is:", "options": ["Protein synthesis", "Energy production", "DNA storage only", "Lipid digestion"], "answer": 1}, {"q": "Which structure is found in both prokaryotic and eukaryotic cells?", "options": ["Nucleus", "Mitochondria", "Ribosomes", "Golgi apparatus"], "answer": 2}, {"q": "Bacteria that require oxygen for growth are called:", "options": ["Anaerobes", "Aerobes", "Autotrophs", "Parasites"], "answer": 1}, {"q": "Bacteria that can grow without oxygen are called:", "options": ["Anaerobes", "Aerobes", "Cocci", "Bacilli"], "answer": 0}, {"q": "Which bacterial shape is comma-shaped?", "options": ["Coccus", "Bacillus", "Vibrio", "Spirillum"], "answer": 2}, {"q": "A chain of spherical bacteria is called:", "options": ["Staphylococci", "Streptococci", "Bacilli", "Vibrios"], "answer": 1}, {"q": "A cluster of spherical bacteria resembles:", "options": ["A chain", "A bunch of grapes", "A spiral", "A comma"], "answer": 1}, {"q": "The bacterial capsule can help bacteria:", "options": ["Produce oxygen", "Avoid phagocytosis", "Produce hemoglobin", "Form red blood cells"], "answer": 1}, {"q": "Which bacterial structure is primarily involved in attachment to host cells?", "options": ["Pili/fimbriae", "Ribosomes", "Nucleoid", "Cytoplasm"], "answer": 0}, {"q": "Gram-positive bacteria generally have:", "options": ["A thick peptidoglycan cell wall", "No cell wall", "Only a capsule", "A nucleus"], "answer": 0}, {"q": "Which of the following is NOT a bacterium?", "options": ["E. coli", "Salmonella", "Candida", "Staphylococcus"], "answer": 2}, {"q": "The process of destroying all forms of microbial life, including spores, is called:", "options": ["Disinfection", "Sterilization", "Antisepsis", "Cleaning"], "answer": 1}, {"q": "White blood cells particularly important in antibody production include:", "options": ["B lymphocytes", "Red blood cells", "Platelets", "Erythrocytes"], "answer": 0}, {"q": "Which blood component is primarily responsible for clot formation?", "options": ["Erythrocytes", "Platelets", "Plasma water", "Neutrons"], "answer": 1}, {"q": "The oxygen-carrying pigment in RBCs is:", "options": ["Myosin", "Hemoglobin", "Keratin", "Collagen"], "answer": 1}, {"q": "The major protein found in plasma is:", "options": ["Albumin", "Hemoglobin", "Myosin", "Keratin"], "answer": 0}, {"q": "Which blood cells are generally the most numerous?", "options": ["WBCs", "RBCs", "Platelets", "Lymphocytes"], "answer": 1}, {"q": "Which blood group has both A and B antigens on RBCs?", "options": ["O", "A", "B", "AB"], "answer": 3}, {"q": "Which blood group has neither A nor B antigen on its red blood cells?", "options": ["AB", "A", "B", "O"], "answer": 3}, {"q": "The Rh factor is most commonly associated with which antigen?", "options": ["A antigen", "B antigen", "D antigen", "C antigen only"], "answer": 2}, {"q": "Which WBC is commonly associated with allergic reactions and parasites?", "options": ["Eosinophil", "RBC", "Platelet", "Neutrophil"], "answer": 0}, {"q": "Which WBC is generally an important first responder to bacterial infection?", "options": ["Neutrophil", "RBC", "Platelet", "Eosinophil"], "answer": 0}, {"q": "The cell wall of bacteria mainly provides:", "options": ["Genetic information", "Structural support and protection", "ATP production", "Protein synthesis"], "answer": 1}, {"q": "Which of the following is characteristic of prokaryotic cells?", "options": ["Membrane-bound nucleus", "Mitochondria", "Nucleoid region", "Golgi apparatus"], "answer": 2}, {"q": "An atom with 11 protons has an atomic number of:", "options": ["10", "11", "12", "22"], "answer": 1}, {"q": "An atom contains 17 protons and 18 neutrons. Its mass number is:", "options": ["17", "18", "35", "36"], "answer": 2}, {"q": "If an atom loses an electron, it becomes:", "options": ["A negative ion", "A positive ion", "A neutron", "An isotope"], "answer": 1}, {"q": "If an atom gains an electron, it becomes:", "options": ["A cation", "An anion", "A proton", "A neutron"], "answer": 1}, {"q": "Which particle has the smallest mass among the following?", "options": ["Proton", "Neutron", "Electron", "Alpha particle"], "answer": 2}, {"q": "Elements in the same group of the periodic table generally have similar:", "options": ["Chemical properties", "Atomic masses", "Number of shells", "Neutron numbers"], "answer": 0}, {"q": "Which element is a noble gas?", "options": ["Sodium", "Chlorine", "Neon", "Magnesium"], "answer": 2}, {"q": "The bond in H₂ is:", "options": ["Ionic", "Covalent", "Metallic", "Hydrogen"], "answer": 1}, {"q": "Which compound contains an ionic bond?", "options": ["H₂", "O₂", "NaCl", "CH₄"], "answer": 2}, {"q": "A substance that donates H⁺ ions in solution is generally a:", "options": ["Base", "Acid", "Salt", "Neutral substance"], "answer": 1}, {"q": "A base generally produces which ion in aqueous solution?", "options": ["H⁺", "OH⁻", "Na⁺ only", "Cl⁻ only"], "answer": 1}, {"q": "Which has the highest acidity?", "options": ["pH 2", "pH 5", "pH 7", "pH 10"], "answer": 0}, {"q": "Which solution is most basic?", "options": ["pH 3", "pH 5", "pH 7", "pH 12"], "answer": 3}, {"q": "When a solid changes directly into a gas, the process is:", "options": ["Condensation", "Sublimation", "Melting", "Freezing"], "answer": 1}, {"q": "When a gas changes directly into a solid, the process is called:", "options": ["Deposition", "Vaporization", "Melting", "Evaporation"], "answer": 0}, {"q": "Which state of matter has particles with the greatest freedom of movement?", "options": ["Solid", "Liquid", "Gas", "Crystal"], "answer": 2}, {"q": "Increasing temperature generally causes particles to:", "options": ["Move more slowly", "Move faster", "Stop moving", "Lose all energy"], "answer": 1}, {"q": "Isotopes of an element differ in their number of:", "options": ["Protons", "Electrons only", "Neutrons", "Atomic numbers"], "answer": 2}, {"q": "The chemical formula for water is:", "options": ["CO₂", "H₂O", "H₂O₂", "HO₂"], "answer": 1}, {"q": "The chemical formula CO₂ represents:", "options": ["Carbon monoxide", "Carbon dioxide", "Calcium oxide", "Cobalt oxide"], "answer": 1}, {"q": "A car travels 100 m in 20 seconds. Its average speed is:", "options": ["2 m/s", "5 m/s", "20 m/s", "2000 m/s"], "answer": 1}, {"q": "A body changes its velocity from 10 m/s to 20 m/s in 5 seconds. Its acceleration is:", "options": ["1 m/s²", "2 m/s²", "5 m/s²", "10 m/s²"], "answer": 1}, {"q": "Which of the following is a scalar quantity?", "options": ["Velocity", "Displacement", "Force", "Speed"], "answer": 3}, {"q": "Which of the following is a vector quantity?", "options": ["Distance", "Speed", "Mass", "Force"], "answer": 3}, {"q": "If the net force acting on an object is zero, the object:", "options": ["Must always be stationary", "Must accelerate", "May remain at rest or move at constant velocity", "Must move in a circle"], "answer": 2}, {"q": "Newton's second law relates force to:", "options": ["Mass and acceleration", "Distance and time only", "Temperature and pressure", "Energy and power"], "answer": 0}, {"q": "If a 5 kg object accelerates at 2 m/s², the net force is:", "options": ["2.5 N", "7 N", "10 N", "25 N"], "answer": 2}, {"q": "Displacement differs from distance because displacement has:", "options": ["Mass", "Direction", "Temperature", "Time"], "answer": 1}, {"q": "A body moving in a straight line at constant speed has:", "options": ["Constant acceleration", "Zero acceleration", "Increasing acceleration", "Infinite acceleration"], "answer": 1}, {"q": "The SI unit of displacement is:", "options": ["Second", "Meter", "Newton", "Meter/second"], "answer": 1}, {"q": "Choose the correct sentence:", "options": ["She have completed her work.", "She has completed her work.", "She having completed her work.", "She complete her work."], "answer": 1}, {"q": "Choose the correct form: \"If I ___ rich, I would help the poor.\"", "options": ["am", "was", "were", "be"], "answer": 2}, {"q": "Identify the adverb: \"The nurse spoke politely.\"", "options": ["Nurse", "Spoke", "Politely", "The"], "answer": 2}, {"q": "Choose the correct article: \"She bought ___ umbrella.\"", "options": ["a", "an", "the only", "no article"], "answer": 1}, {"q": "Choose the correct preposition: \"He is good ___ mathematics.\"", "options": ["in", "at", "on", "by"], "answer": 1}, {"q": "The synonym of \"essential\" is:", "options": ["Unnecessary", "Necessary", "Optional", "Extra"], "answer": 1}, {"q": "The antonym of \"scarce\" is:", "options": ["Rare", "Limited", "Abundant", "Small"], "answer": 2}, {"q": "Choose the correct plural of \"diagnosis\":", "options": ["Diagnosises", "Diagnosi", "Diagnoses", "Diagnosis"], "answer": 2}, {"q": "Choose the correctly spelled word:", "options": ["Separate", "Seperate", "Separete", "Seprate"], "answer": 0}, {"q": "\"The patient was examined by the doctor.\" This sentence is:", "options": ["Active voice", "Passive voice", "Direct speech", "Imperative"], "answer": 1}, {"q": "Change to passive: \"The nurse gave the medicine.\"", "options": ["The medicine was given by the nurse.", "The medicine gave the nurse.", "The nurse was given medicine.", "The medicine is giving the nurse."], "answer": 0}, {"q": "Choose the correct tense: \"They had left before I arrived.\"", "options": ["Present perfect", "Past perfect", "Simple present", "Future perfect"], "answer": 1}, {"q": "Choose the correct conjunction: \"Hurry up, ___ you will miss the bus.\"", "options": ["but", "or", "because", "although"], "answer": 1}, {"q": "Identify the adjective: \"The sick patient needs attention.\"", "options": ["Sick", "Patient", "Needs", "Attention"], "answer": 0}, {"q": "Choose the correct sentence:", "options": ["Neither of the boys are ready.", "Neither of the boys is ready.", "Neither boys is ready.", "Neither boys are ready."], "answer": 1}, {"q": "The comparative form of \"little\" (amount) is:", "options": ["Less", "Lesser", "Least", "More little"], "answer": 0}, {"q": "The superlative form of \"little\" (amount) is:", "options": ["Less", "Lesser", "Least", "Littlest"], "answer": 2}, {"q": "Choose the correct sentence:", "options": ["He is senior than me.", "He is senior to me.", "He is senior from me.", "He is senior with me."], "answer": 1}, {"q": "\"Who\" is generally used for:", "options": ["People", "Places", "Things only", "Time"], "answer": 0}, {"q": "Choose the correct question tag: \"She is a nurse, ___?\"", "options": ["is she", "isn’t she", "doesn’t she", "wasn’t she"], "answer": 1}, {"q": "Choose the correct indirect speech: She said, \"I will come tomorrow.\"", "options": ["She said that she would come the next day.", "She said that I will come tomorrow.", "She says she would come tomorrow.", "She said she comes tomorrow."], "answer": 0}, {"q": "Choose the correct form: \"Each student ___ a book.\"", "options": ["have", "has", "are having", "were"], "answer": 1}, {"q": "The word \"quickly\" modifies a:", "options": ["Noun", "Verb", "Pronoun", "Article"], "answer": 1}, {"q": "Choose the correct sentence:", "options": ["I have been studying for two hours.", "I am studied for two hours.", "I have study for two hours.", "I studying two hours."], "answer": 0}, {"q": "The word \"honesty\" is formed from the adjective:", "options": ["Honest", "Honestly", "Honestyful", "Honested"], "answer": 0}, {"q": "The second pillar of Islam is:", "options": ["Hajj", "Salah", "Zakat", "Sawm"], "answer": 1}, {"q": "The month in which Muslims fast is:", "options": ["Muharram", "Ramadan", "Rajab", "Shawwal"], "answer": 1}, {"q": "Hajj is performed in:", "options": ["Madinah", "Makkah", "Jerusalem", "Taif"], "answer": 1}, {"q": "The direction Muslims face during Salah is toward the:", "options": ["Masjid an-Nabawi", "Kaaba", "Mount Uhud", "Cave Hira"], "answer": 1}, {"q": "The first revelation of the Quran began in the Cave of:", "options": ["Thawr", "Hira", "Safa", "Uhud"], "answer": 1}, {"q": "The founder of Pakistan was:", "options": ["Allama Iqbal", "Muhammad Ali Jinnah", "Liaquat Ali Khan", "Sir Syed Ahmad Khan"], "answer": 1}, {"q": "The All-India Muslim League was founded in:", "options": ["1905", "1906", "1911", "1940"], "answer": 1}, {"q": "The Allahabad Address was delivered by Allama Iqbal in:", "options": ["1928", "1930", "1935", "1940"], "answer": 1}, {"q": "The Lahore Resolution was passed on:", "options": ["14 August 1947", "23 March 1940", "11 September 1948", "25 December 1876"], "answer": 1}, {"q": "The first Governor-General of Pakistan was:", "options": ["Liaquat Ali Khan", "Muhammad Ali Jinnah", "Iskander Mirza", "Ayub Khan"], "answer": 1}, {"q": "The first Prime Minister of Pakistan was:", "options": ["Liaquat Ali Khan", "Muhammad Ali Jinnah", "Khawaja Nazimuddin", "Zulfikar Ali Bhutto"], "answer": 0}, {"q": "The Constitution of 1973 was adopted on:", "options": ["14 August 1947", "23 March 1940", "10 April 1973", "25 December 1973"], "answer": 2}, {"q": "The national flower of Pakistan is:", "options": ["Rose", "Jasmine", "Tulip", "Sunflower"], "answer": 1}, {"q": "Which province has the largest area in Pakistan?", "options": ["Punjab", "Sindh", "Balochistan", "Khyber Pakhtunkhwa"], "answer": 2}, {"q": "The national sport traditionally associated with Pakistan is:", "options": ["Cricket", "Hockey", "Football", "Squash"], "answer": 1}];
+const saved = JSON.parse(localStorage.getItem("szabmu_bsn_answers") || "[]");
+const quiz = document.getElementById("quiz");
+
+function render() {
+  quiz.innerHTML = "";
+  questions.forEach((item,i) => {
+    const card=document.createElement("div"); card.className="card";
+    const n=document.createElement("div"); n.className="num"; n.textContent="Question "+(i+1);
+    const q=document.createElement("div"); q.className="q"; q.textContent=item.q;
+    card.append(n,q);
+    item.options.forEach((opt,j)=>{
+      const label=document.createElement("label");
+      label.className="option" + (saved[i]===j ? " selected":"");
+      label.innerHTML=`<input type="radio" name="q${i}" value="${j}" ${saved[i]===j?"checked":""}> <b>${String.fromCharCode(65+j)}.</b> ${opt}`;
+      label.querySelector("input").addEventListener("change",()=>{
+        saved[i]=j; localStorage.setItem("szabmu_bsn_answers",JSON.stringify(saved));
+        document.querySelectorAll(`input[name="q${i}"]`).forEach(x=>x.parentElement.classList.remove("selected"));
+        label.classList.add("selected"); updateProgress();
+      });
+      card.appendChild(label);
+    });
+    quiz.appendChild(card);
+  });
+  updateProgress();
+}
+function updateProgress(){
+ const n=saved.filter(x=>Number.isInteger(x)).length;
+ document.getElementById("count").textContent=`Answered: ${n} / ${questions.length}`;
+ document.getElementById("bar").style.width=(n/questions.length*100)+"%";
+}
+function submitQuiz(){
+ const answered=saved.filter(x=>Number.isInteger(x)).length;
+ if(answered<questions.length && !confirm(`You answered ${answered} of 100. Submit anyway?`)) return;
+ let score=0;
+ questions.forEach((x,i)=>{if(saved[i]===x.answer)score++;});
+ const pct=Math.round(score/questions.length*100);
+ const result=document.getElementById("result");
+ result.style.display="block";
+ result.innerHTML=`<strong>Result: ${score} / ${questions.length} (${pct}%)</strong><br><span class="small">Your selected answers were stored in this browser. Scroll down to review.</span>`;
+ questions.forEach((x,i)=>{
+   const card=quiz.children[i];
+   card.querySelectorAll(".option").forEach((el,j)=>{
+      el.style.borderColor="";
+      if(j===x.answer) el.style.borderColor="#12b76a";
+      if(saved[i]===j && j!==x.answer) el.style.borderColor="#f04438";
+   });
+   let note=card.querySelector(".wrong");
+   if(!note){note=document.createElement("div");note.className="wrong";card.appendChild(note);}
+   if(saved[i]===x.answer){note.textContent="✓ Correct";note.className="wrong correct";}
+   else {note.textContent=`Correct answer: ${String.fromCharCode(65+x.answer)}. ${x.options[x.answer]}`;}
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetQuiz(){
+ if(confirm("Clear all saved answers and start again?")){
+   localStorage.removeItem("szabmu_bsn_answers"); location.reload();
+ }
+}
+render();
+</script>
+</body>
+</html>
